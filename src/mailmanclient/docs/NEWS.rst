@@ -3,8 +3,8 @@ NEWS for mailmanclient
 =======================
 
 
-3.3.1rc1 (2020-05-09)
-=====================
+3.3.1 (2020-06-01)
+==================
 
 - Held message moderation now supports an optional keyword, ``reason`` to
   specify the reason to reject the message. (Closes #49)
