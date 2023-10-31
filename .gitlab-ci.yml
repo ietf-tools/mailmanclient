@@ -25,6 +25,13 @@ python3.11:
     variables:
       - $CORE_COMMIT_SHA
 
+python3.12:
+  script:
+    - tox -e py312
+  except:
+    variables:
+      - $CORE_COMMIT_SHA
+
 lint:
   script:
     - tox -e lint
