@@ -42,7 +42,6 @@ sys.path.insert(0, APP_ROOT)
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
 extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.viewcode',
-              'sphinx_issues',
               'sphinx.ext.intersphinx',
               'pydoctor.sphinx_ext.build_apidocs',
               ]

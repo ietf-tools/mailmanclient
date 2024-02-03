@@ -1,4 +1,3 @@
 sphinx>=3.2
 django<4.2
-doc
 sphinx_rtd_theme
