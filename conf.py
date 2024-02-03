@@ -43,7 +43,6 @@ sys.path.insert(0, APP_ROOT)
 extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.viewcode',
               'sphinx.ext.intersphinx',
-              'pydoctor.sphinx_ext.build_apidocs',
               ]
 
 # Add any paths that contain templates here, relative to this directory.
