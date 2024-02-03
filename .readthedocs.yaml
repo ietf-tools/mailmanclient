@@ -13,10 +13,7 @@ python:
    install:
     - method: pip
       path: .
-      extra_requirements:
-        - docs
-        - sphinx>=3.2
-        - sphinx_rtd_theme
+    - requirements: requirements-docs.txt
 
 build:
   os: ubuntu-22.04
