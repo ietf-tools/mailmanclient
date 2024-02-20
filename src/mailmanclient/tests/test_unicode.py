@@ -21,7 +21,7 @@
 import unittest
 
 from mailmanclient import Client
-from six.moves.urllib_error import HTTPError
+from urllib.error import HTTPError
 
 
 __metaclass__ = type
