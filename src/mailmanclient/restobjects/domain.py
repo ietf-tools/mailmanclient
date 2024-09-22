@@ -29,7 +29,8 @@ __all__ = [
 
 class Domain(RESTObject):
 
-    _properties = ('alias_domain', 'description', 'mail_host', 'self_link')
+    _properties = (
+        'alias_domain', 'description', 'mail_host', 'self_link', 'base_url')
 
     def __repr__(self):
         return '<Domain {0!r}>'.format(self.mail_host)
