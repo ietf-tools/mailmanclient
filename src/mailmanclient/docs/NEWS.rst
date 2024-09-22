@@ -8,6 +8,8 @@ NEWS for mailmanclient
 ==================
 - Add support for Python 3.11.
 - Remove support for Python 3.7 & 3.8. (See !181)
+- Expose ``Domain.base_url`` attribute. Requires Mailman Core 3.3.10
+  or greater.
 
 
 .. _news-3-3-4:
