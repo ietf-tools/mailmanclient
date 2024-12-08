@@ -28,7 +28,7 @@ class Member(RESTObject, PreferencesMixin):
                    'moderation_action', 'display_name', 'role', 'self_link',
                    'subscription_mode', 'member_id', 'bounce_score',
                    'last_bounce_received', 'last_warning_sent',
-                   'total_warnings_sent')
+                   'total_warnings_sent', 'delivery_status')
     _writable_properties = ('address', 'delivery_mode', 'moderation_action')
 
     def __repr__(self):

@@ -2,6 +2,13 @@
 NEWS for mailmanclient
 =======================
 
+.. _news-3-3-6:
+
+3.3.6 (20xx-xx-xx)
+==================
+- Expose ``member.delivery_status`` attribute.  Requires Mailman Core 3.3.11
+
+
 .. _news-3-3-5:
 
 3.3.5 (2023-01-04)
