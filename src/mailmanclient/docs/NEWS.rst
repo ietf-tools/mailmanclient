@@ -7,6 +7,7 @@ NEWS for mailmanclient
 3.3.6 (20xx-xx-xx)
 ==================
 - Expose ``member.delivery_status`` attribute.  Requires Mailman Core 3.3.11
+- Exposure of ``Domain.base_url`` attribute was incomplete.  Fixed.
 
 
 .. _news-3-3-5:
