@@ -293,7 +293,7 @@ class Client:
         """
         return Page(self._connection, 'users', User, count, page)
 
-    def create_domain(self, mail_host, base_url=MISSING,
+    def create_domain(self, mail_host, base_url=None,
                       description=None, owner=None, alias_domain=None):
         """Create a new Domain.
 
@@ -306,11 +306,6 @@ class Client:
         :returns: The created Domain.
         :rtype: :class:`Domain`
         """
-        if base_url is not MISSING:
-            warnings.warn(
-                'The `base_url` parameter in the `create_domain()` method is '
-                'deprecated. It is not used any more and will be removed in '
-                'the future.', DeprecationWarning, stacklevel=2)
         data = dict(mail_host=mail_host)
         if description is not None:
             data['description'] = description
@@ -318,6 +313,8 @@ class Client:
             data['owner'] = owner
         if alias_domain is not None:
             data['alias_domain'] = alias_domain
+        if base_url is not None:
+            data['base_url'] = base_url
         response, content = self._connection.call('domains', data)
         return Domain(self._connection, response.headers.get('location'))
 

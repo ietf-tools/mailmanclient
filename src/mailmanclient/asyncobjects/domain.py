@@ -25,7 +25,8 @@ from mailmanclient.restbase.async_base import RESTObject
 
 class Domain(RESTObject):
 
-    _properties = ('alias_domain', 'description', 'mail_host', 'self_link')
+    _properties = (
+        'alias_domain', 'description', 'mail_host', 'self_link', 'base_url')
 
     def __repr__(self) -> str:
         return '<Domain {}>'.format(self.mail_host)
