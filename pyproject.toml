@@ -1,0 +1,78 @@
+[tool.pdm]
+package-dir = "src"
+
+[project]
+name = "mailmanient"
+dynamic = ["version"]
+description = "mailmanclient -- Python bindings for Mailman REST API"
+keywords = ["email"]
+readme = "README.rst"
+authors = [
+     {name = "The Mailman Developers", email = "mailman-developers@python.org"},
+]
+classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: System Administrators",
+     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+     "Operating System :: POSIX",
+     "Programming Language :: Python :: 3.12",
+     "Programming Language :: Python :: 3.11",
+     "Programming Language :: Python :: 3.10",
+     "Programming Language :: Python :: 3.9",
+     "Topic :: Communications :: Email :: Mailing List Servers",
+     "Topic :: Communications :: Usenet News",
+     "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+]
+dependencies = [
+     "requests",
+     'typing_extensions; python_version < "3.8"',
+]
+license = {text = "GPLv3"}
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+test = [
+     'pytest',
+     'pytest-services',
+     'mailman>=3.3.1',
+     'falcon>1.4.1',
+     'httpx',
+]
+docs = [
+     'sphinx',
+     'furo',
+     'sphinx-issues',
+     'pydoctor',
+]
+lint = [
+     'flake8>3.0',
+     'flake8-bugbear',
+]
+
+[project.urls]
+Homepage = "https://www.list.org"
+Documentation = "https://docs.mailman3.org/projects/mailmanclient/en/latest/index.html"
+Source = "https://gitlab.com/mailman/mailmanclient.git"
+Tracker = "https://gitlab.com/mailman/mailmanclient/-/issues"
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.pdm.version]
+source = "file"
+path = "src/mailmanclient/constants.py"
+
+[tool.pdm.build]
+source-includes = [
+     "*.rst",
+     "*.md",
+     "*.ini",
+     "*.txt",
+     "*.cfg",
+     "COPYING.LESSER",
+     "*.py",
+     "*.sh",
+     ".coveragerc",
+     "_ext/*",
+]
