@@ -2,7 +2,7 @@
 package-dir = "src"
 
 [project]
-name = "mailmanient"
+name = "mailmanclient"
 dynamic = ["version"]
 description = "mailmanclient -- Python bindings for Mailman REST API"
 keywords = ["email"]
