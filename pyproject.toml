@@ -34,7 +34,7 @@ requires-python = ">=3.9"
 test = [
      'pytest',
      'pytest-services',
-     'mailman>=3.3.1',
+     'mailman>=3.3.10',
      'falcon>1.4.1',
      'httpx',
 ]

@@ -222,7 +222,7 @@ class MailingList(RESTObject):
                 entries.append(request)
         return entries
 
-    def get_requests_count(self, token_owner=None):
+    def get_requests_count(self, token_owner=None, request_type=None):
         """Return a total count of pending subscription requests.
 
         This should be a faster query when *all* the requests aren't needed and
@@ -230,11 +230,18 @@ class MailingList(RESTObject):
 
         :param token_owner: Who owns the pending requests?  Should be one in
             'no_one', 'moderator' and 'subscriber'.
+        :param request_type: The type of pending request. Value should be in
+            'subscription' or 'unsubscription'. Defaults to 'subscription'.
         :returns: The count of pending requests.
         """
         url = 'lists/{}/requests/count'.format(self.fqdn_listname)
+        fragments = []
         if token_owner:
-            url += '?token_owner={}'.format(token_owner)
+            fragments.append('token_owner={}'.format(token_owner))
+        if request_type:
+            fragments.append('request_type={}'.format(request_type))
+        if fragments:
+            url += '?{}'.format('&'.join(fragments))
         response, json = self._connection.call(url)
         return json['count']
 

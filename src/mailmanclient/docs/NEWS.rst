@@ -8,6 +8,7 @@ NEWS for mailmanclient
 ==================
 - Expose ``member.delivery_status`` attribute.  Requires Mailman Core 3.3.11
 - Exposure of ``Domain.base_url`` attribute was incomplete.  Fixed.
+- Add ``request_type`` parameter to ``MailingList.get_requests_count()``.
 
 
 .. _news-3-3-5:
