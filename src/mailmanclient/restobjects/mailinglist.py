@@ -16,7 +16,7 @@
 import warnings
 from operator import itemgetter
 from urllib.error import HTTPError
-from urllib.parse import urlencode, quote_plus
+from urllib.parse import urlencode, quote
 
 from mailmanclient.restobjects.header_match import HeaderMatches
 from mailmanclient.restobjects.archivers import ListArchivers
@@ -317,8 +317,7 @@ class MailingList(RESTObject):
         :param str role: The role for the new member.
         :param str address: A valid email address for the new Member.
         """
-        url = 'lists/%s/%s/%s' % (
-            self.fqdn_listname, role, quote_plus(address))
+        url = f'lists/{self.fqdn_listname}/{role}/{quote(address, "@")}'
         self._connection.call(url, method='DELETE')
 
     def moderate_message(self, request_id, action, comment=None):
@@ -421,8 +420,7 @@ class MailingList(RESTObject):
         # the member. Incase there is no matching subscription, an
         # HTTPError is returned instead.
         try:
-            path = 'lists/{0}/{1}/{2}'.format(
-                self.list_id, role, quote_plus(email))
+            path = f'lists/{self.list_id}/{role}/{quote(email, "@")}'
             response, content = self._connection.call(path)
             return Member(self._connection, content['self_link'], content)
         except HTTPError:
