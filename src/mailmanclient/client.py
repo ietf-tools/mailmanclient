@@ -18,7 +18,7 @@
 
 import warnings
 from operator import itemgetter
-from urllib.parse import quote
+from urllib.parse import quote_plus
 
 from mailmanclient.constants import (MISSING)
 from mailmanclient.restobjects.address import Address
@@ -479,7 +479,7 @@ class Client:
         :param int count: Number of entries per-page (defaults to 50).
         :param int page: The page number to return (defaults to 1).
         """
-        url = 'users/find?q={}'.format(quote(query))
+        url = f'users/find?q={quote_plus(query)}'
         response, content = self._connection.call(url)
         if 'entries' not in content:
             return []
@@ -494,5 +494,5 @@ class Client:
         :param int count: Number of entries per-page (defaults to 50).
         :param int page: The page number to return (defaults to 1).
         """
-        url = 'users/find?q={}'.format(quote(query))
+        url = f'users/find?q={quote_plus(query)}'
         return Page(self._connection, url, User, count, page)
