@@ -1,45 +1,38 @@
+stages:
+  - code
+  - docs
+  - test
+
 image: ghcr.io/maxking/mailman-ci-runner
 
 variables:
   LC_ALL: C.UTF-8
   LANG: C.UTF-8
 
-python3.10:
+test:
+  stage: test
+  needs: []
+  parallel:
+    matrix:
+      - PYTHON_VER: ["39", "310", "311", "312", "313"]
   script:
-    - tox -e py310
+    - tox -e "py$PYTHON_VER"
   except:
     variables:
       - $CORE_COMMIT_SHA
 
-python3.9:
-  script:
-    - tox -e py39
-  except:
-    variables:
-      - $CORE_COMMIT_SHA
-
-python3.11:
-  script:
-    - tox -e py311
-  except:
-    variables:
-      - $CORE_COMMIT_SHA
-
-python3.12:
-  script:
-    - tox -e py312
-  except:
-    variables:
-      - $CORE_COMMIT_SHA
-
-lint:
+code-lint:
+  stage: code
+  needs: []
   script:
     - tox -e lint
   except:
     variables:
       - $CORE_COMMIT_SHA
 
-mypy:
+code-mypy:
+  stage: code
+  needs: []
   script:
     - tox -e mypy
   except:
@@ -47,6 +40,8 @@ mypy:
       - $CORE_COMMIT_SHA
 
 docs:
+  stage: docs
+  needs: []
   script:
     - tox -e docs
   except:
