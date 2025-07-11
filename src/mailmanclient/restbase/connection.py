@@ -18,7 +18,7 @@ from urllib.parse import urljoin, urlencode, urlparse, urlunparse
 
 from requests import request
 
-from mailmanclient.constants import __version__
+from mailmanclient import __version__
 
 __metaclass__ = type
 __all__ = [
