@@ -59,8 +59,9 @@ requires = ["pdm-backend"]
 build-backend = "pdm.backend"
 
 [tool.pdm.version]
-source = "file"
-path = "src/mailmanclient/constants.py"
+source = "scm"
+write_to = "mailmanclient/_version.py"
+write_template = "__version__ = '{}'\n"
 
 [tool.pdm.build]
 source-includes = [
