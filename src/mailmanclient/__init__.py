@@ -18,8 +18,8 @@
 
 """Package contents."""
 
-from mailmanclient._version import __version__
 from mailmanclient.client import Client
+from mailmanclient.constants import __version__
 from mailmanclient.restbase.connection import MailmanConnectionError
 from mailmanclient.restobjects.address import Address, Addresses
 from mailmanclient.restobjects.ban import Bans, BannedAddress
