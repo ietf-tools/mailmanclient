@@ -14,8 +14,15 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with mailmanclient.  If not, see <http://www.gnu.org/licenses/>.
 
+import sys
 
-__version__ = '3.3.5'
+if sys.version_info >= (3, 10):  # pragma: no cover
+    import importlib.metadata as importlib_metadata
+else:
+    import importlib_metadata
+
+
+__version__ = importlib_metadata.version("mailmanclient")
 
 DEFAULT_PAGE_ITEM_COUNT = 50
 MISSING = object()

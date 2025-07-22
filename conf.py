@@ -66,9 +66,9 @@ copyright = u'2012-2019, The Free Software Foundation'
 # built documents.
 #
 # The short X.Y version.
-from setup_helpers import get_version  # noqa
+import mailmanclient.constants  # noqa
 
-_version = get_version('src/mailmanclient/constants.py')
+_version = mailmanclient.constants.__version__
 version = '.'.join(_version.split('.')[0:2])
 # The full version, including alpha/beta/rc tags.
 release = _version
