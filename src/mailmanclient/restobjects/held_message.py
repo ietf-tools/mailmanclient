@@ -25,7 +25,7 @@ __all__ = [
 class HeldMessage(RESTObject):
 
     _properties = ('hold_date', 'message_id', 'msg', 'reason', 'request_id',
-                   'self_link', 'sender', 'subject', 'type')
+                   'rule_hits', 'self_link', 'sender', 'subject', 'type')
 
     def __repr__(self):
         return '<HeldMessage {0!r} by {1}>'.format(
