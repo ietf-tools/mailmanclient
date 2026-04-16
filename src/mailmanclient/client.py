@@ -178,8 +178,8 @@ class Client:
     def get_lists(self, advertised=False):
         """Get a list of all the MailingLists.
 
-        :param advertised: If marked True, returns all MailingLists including
-                           the ones that aren't advertised.
+        :param advertised: If marked True, returns only MailingLists
+                           that are advertised.
         :type advertised: bool
         :returns: A list of mailing lists.
         :rtype: List(:class:`MailingList`)
