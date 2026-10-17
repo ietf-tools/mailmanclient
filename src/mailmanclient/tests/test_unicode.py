@@ -55,6 +55,6 @@ class TestUnicode(unittest.TestCase):
             email=self.email, password='1234',
             display_name=self.unicode_string)
         try:
-            repr(user)
+            _ = repr(user)
         except UnicodeEncodeError as e:
             self.fail(e)
