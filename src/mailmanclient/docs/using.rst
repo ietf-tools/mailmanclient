@@ -1311,62 +1311,9 @@ configuration options are read-only.
     digests
     dmarc
     language.ar
-    language.ast
-    language.bg
-    language.ca
-    language.cs
-    language.da
-    language.de
-    language.el
-    language.en
-    language.es
-    language.et
-    language.eu
-    language.fi
-    language.fr
-    language.gl
-    language.he
-    language.hr
-    language.hu
-    language.ia
-    language.it
-    language.ja
-    language.ko
-    language.lt
-    language.nl
-    language.no
-    language.pl
-    language.pt
-    language.pt_BR
-    language.ro
-    language.ru
-    language.sk
-    language.sl
-    language.sr
-    language.sv
-    language.tr
-    language.uk
-    language.vi
-    language.zh_CN
-    language.zh_TW
+    ...
     logging.archiver
-    logging.bounce
-    logging.config
-    logging.database
-    logging.debug
-    logging.error
-    logging.fromusenet
-    logging.gunicorn
-    logging.http
-    logging.locks
-    logging.mischief
-    logging.plugins
-    logging.root
-    logging.runner
-    logging.smtp
-    logging.subscribe
-    logging.task
-    logging.vette
+    ...
     mailman
     mta
     nntp
