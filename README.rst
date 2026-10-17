@@ -37,7 +37,7 @@ Mailman 3 REST API.
 Requirements
 ============
 
-``mailmanclient`` requires Python 3.9 or newer.
+``mailmanclient`` requires Python 3.10 or newer.
 
 
 Documentation
