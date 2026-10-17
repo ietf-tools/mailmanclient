@@ -19,7 +19,6 @@ classifiers = [
      "Programming Language :: Python :: 3.12",
      "Programming Language :: Python :: 3.11",
      "Programming Language :: Python :: 3.10",
-     "Programming Language :: Python :: 3.9",
      "Topic :: Communications :: Email :: Mailing List Servers",
      "Topic :: Communications :: Usenet News",
      "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
@@ -29,7 +28,7 @@ dependencies = [
      "importlib_metadata; python_version < '3.10'",
 ]
 license = {text = "GPLv3"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 
 [project.optional-dependencies]
 test = [
