@@ -10,7 +10,7 @@ NEWS for mailmanclient
 - Exposure of ``Domain.base_url`` attribute was incomplete.  Fixed.
 - Add ``request_type`` parameter to ``MailingList.get_requests_count()``.
 - Add support for Python 3.12, 3.13.
-- Drop support for Python 3.9 (EOL).
+- Drop support for Python 3.9, 3.10 (EOL).
 
 
 .. _news-3-3-5:
