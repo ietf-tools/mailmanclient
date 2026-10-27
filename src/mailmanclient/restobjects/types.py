@@ -1,17 +1,11 @@
-import sys
-from typing import Mapping, Any, Tuple, NewType
-if sys.version_info >= (3, 8):
-    from typing import Protocol
-else:
-    # mypy understnads version_info check better than ImportError. So for the
-    # sake of static typing checks, we are for once going to do LBYL.
-    from typing_extensions import Protocol
+from collections.abc import Mapping
+from typing import Any, NewType, Protocol
 
 __all__ = [
+    'ConnectionProto',
+    'ContentType',
     'HTTPClientProto',
     'ResponseType',
-    'ContentType',
-    'ConnectionProto',
 ]
 
 
@@ -34,5 +28,5 @@ class ConnectionProto(Protocol):
     async def call(self,
                    path: str,
                    data: Mapping[str, Any] = None,
-                   method: str = 'GET') -> Tuple[ResponseType, ContentType]:
+                   method: str = 'GET') -> tuple[ResponseType, ContentType]:
         ...
