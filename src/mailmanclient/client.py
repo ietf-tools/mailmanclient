@@ -32,6 +32,7 @@ from mailmanclient.restobjects.queue import Queue
 from mailmanclient.restobjects.styles import Styles
 from mailmanclient.restobjects.user import User
 from mailmanclient.restobjects.templates import Template, TemplateList
+from mailmanclient.restbase.base import quote_path_segment
 from mailmanclient.restbase.connection import Connection
 from mailmanclient.restbase.page import Page
 
@@ -203,7 +204,7 @@ class Client:
         :param mail_host: Domain to filter results by.
         """
         if mail_host:
-            url = 'domains/{0}/lists'.format(mail_host)
+            url = 'domains/{0}/lists'.format(quote_path_segment(mail_host))
         else:
             url = 'lists'
         if advertised:
@@ -324,7 +325,8 @@ class Client:
         :param str mail_host: The Mail host for the domain you want to delete.
         """
         response, content = self._connection.call(
-            'domains/{0}'.format(mail_host), None, 'DELETE')
+            'domains/{0}'.format(quote_path_segment(mail_host)), None,
+            'DELETE')
 
     def get_domain(self, mail_host, web_host=MISSING):
         """Get Domain by its mail_host."""
@@ -334,7 +336,7 @@ class Client:
                 'deprecated. It is not used any more and will be removed in '
                 'the future.', DeprecationWarning, stacklevel=2)
         response, content = self._connection.call(
-            'domains/{0}'.format(mail_host))
+            'domains/{0}'.format(quote_path_segment(mail_host)))
         return Domain(self._connection, content['self_link'])
 
     def create_user(self, email, password, display_name=''):
@@ -360,7 +362,7 @@ class Client:
         :rtype: :class:`User`
         """
         response, content = self._connection.call(
-            'users/{0}'.format(address))
+            'users/{0}'.format(quote_path_segment(address)))
         return User(self._connection, content['self_link'], content)
 
     def get_address(self, address):
@@ -371,7 +373,7 @@ class Client:
         :rtype: :class:`Address`
         """
         response, content = self._connection.call(
-            'addresses/{0}'.format(address))
+            'addresses/{0}'.format(quote_path_segment(address)))
         return Address(self._connection, content['self_link'], content)
 
     def get_list(self, fqdn_listname):
@@ -382,7 +384,7 @@ class Client:
         :rtype: :class:`MailingList`
         """
         response, content = self._connection.call(
-            'lists/{0}'.format(fqdn_listname))
+            'lists/{0}'.format(quote_path_segment(fqdn_listname)))
         return MailingList(self._connection, content['self_link'], content)
 
     def delete_list(self, fqdn_listname):
@@ -391,7 +393,8 @@ class Client:
         :param str fqdn_listname: Fully qualified name of the MailingList.
         """
         response, content = self._connection.call(
-            'lists/{0}'.format(fqdn_listname), None, 'DELETE')
+            'lists/{0}'.format(quote_path_segment(fqdn_listname)), None,
+            'DELETE')
 
     @property
     def bans(self):

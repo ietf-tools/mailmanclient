@@ -11,6 +11,9 @@ NEWS for mailmanclient
 - Add ``request_type`` parameter to ``MailingList.get_requests_count()``.
 - Add support for Python 3.12, 3.13.
 - Drop support for Python 3.9, 3.10 (EOL).
+- Percent-encode caller-supplied values used as REST path segments and
+  refuse ``.``, ``..`` and empty segments, so they cannot address other
+  resources once the path is resolved.
 
 
 .. _news-3-3-5:

@@ -15,14 +15,34 @@
 # along with mailmanclient.  If not, see <http://www.gnu.org/licenses/>.
 
 from collections.abc import MutableMapping, Sequence
+from urllib.parse import quote
 
 __metaclass__ = type
 __all__ = [
     'RESTBase',
     'RESTDict',
     'RESTList',
-    'RESTObject'
+    'RESTObject',
+    'quote_path_segment',
 ]
+
+
+def quote_path_segment(value):
+    """Quote a caller-supplied value for use as one REST URL path segment.
+
+    Request paths are resolved with urljoin(), which collapses '.' and '..'
+    segments, so an unquoted value could address a different resource.
+    Everything except '@' is percent-encoded, and the dot-only and empty
+    segments that quoting cannot neutralise are refused.
+
+    :param value: The value to place in the path (converted with str()).
+    :returns: The quoted segment.
+    :raises ValueError: If the value is empty, '.' or '..'.
+    """
+    segment = quote(str(value), safe='@')
+    if segment in ('', '.', '..'):
+        raise ValueError('Invalid REST path segment: {!r}'.format(value))
+    return segment
 
 
 class RESTBase:
