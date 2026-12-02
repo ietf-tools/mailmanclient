@@ -23,6 +23,7 @@ __all__ = [
 from enum import Enum
 from typing import List
 from mailmanclient.restbase.async_base import RESTObject
+from mailmanclient.restbase.base import quote_path_segment
 from mailmanclient.asyncobjects.member import Member
 from mailmanclient.restobjects.utils import list_of_objects
 from mailmanclient.restobjects.types import ConnectionProto, ContentType
@@ -59,7 +60,8 @@ class MailingList(RESTObject):
 
         /<api>/lists/<listid>/roster/<role>
         """
-        path = 'lists/{}/roster/{}'.format(self.fqdn_listname, role)
+        path = 'lists/{}/roster/{}'.format(
+            self.fqdn_listname, quote_path_segment(role))
         _, content = await self._connection.call(path)
         return list_of_objects(Member, content, self._connection)
 

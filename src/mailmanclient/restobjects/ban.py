@@ -15,10 +15,10 @@
 # along with mailmanclient.  If not, see <http://www.gnu.org/licenses/>.
 
 from urllib.error import HTTPError
-from urllib.parse import quote
 
 from mailmanclient.restobjects.mailinglist import MailingList
-from mailmanclient.restbase.base import RESTList, RESTObject
+from mailmanclient.restbase.base import (
+    RESTList, RESTObject, quote_path_segment)
 
 __metaclass__ = type
 __all__ = [
@@ -58,8 +58,12 @@ class Bans(RESTList):
         else:
             # Avoid getting the whole list just to check membership
             try:
+                segment = quote_path_segment(item)
+            except ValueError:
+                return False
+            try:
                 response, content = self._connection.call(
-                    f'{self._url}/{quote(item, "@")}'
+                    f'{self._url}/{segment}'
                 )
             except HTTPError as e:
                 if e.code == 404:

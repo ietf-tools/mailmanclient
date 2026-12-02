@@ -13,7 +13,7 @@
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with mailmanclient.  If not, see <http://www.gnu.org/licenses/>.
-from mailmanclient.restbase.base import RESTDict
+from mailmanclient.restbase.base import RESTDict, quote_path_segment
 
 __metaclass__ = type
 __all__ = [
@@ -27,7 +27,8 @@ class Configuration(RESTDict):
 
     def __init__(self, connection, name):
         super(Configuration, self).__init__(
-            connection, 'system/configuration/{}'.format(name))
+            connection,
+            'system/configuration/{}'.format(quote_path_segment(name)))
         self.name = name
 
     def __repr__(self):

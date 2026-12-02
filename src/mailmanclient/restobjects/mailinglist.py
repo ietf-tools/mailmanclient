@@ -16,7 +16,7 @@
 import warnings
 from operator import itemgetter
 from urllib.error import HTTPError
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode
 
 from mailmanclient.restobjects.header_match import HeaderMatches
 from mailmanclient.restobjects.archivers import ListArchivers
@@ -24,7 +24,7 @@ from mailmanclient.restobjects.member import Member
 from mailmanclient.restobjects.settings import Settings
 from mailmanclient.restobjects.held_message import HeldMessage
 from mailmanclient.restobjects.templates import TemplateList
-from mailmanclient.restbase.base import RESTObject
+from mailmanclient.restbase.base import RESTObject, quote_path_segment
 from mailmanclient.restbase.page import Page
 
 __metaclass__ = type
@@ -64,7 +64,7 @@ class MailingList(RESTObject):
            when they aren't required since they need to be fetched from
            database individually.
         """
-        url = self._url + '/roster/{}'.format(roster)
+        url = self._url + '/roster/{}'.format(quote_path_segment(roster))
         if fields is not None:
             # We cannot instantiate Member object without address and
             # self_link objects, so just add them too. They don't add
@@ -174,7 +174,8 @@ class MailingList(RESTObject):
 
         :param int held_id: Held message id to get.
         """
-        url = 'lists/{0}/held/{1}'.format(self.fqdn_listname, held_id)
+        url = 'lists/{0}/held/{1}'.format(
+            self.fqdn_listname, quote_path_segment(held_id))
         return HeldMessage(self._connection, url)
 
     @property
@@ -251,7 +252,8 @@ class MailingList(RESTObject):
         :param token: The token for the request.
         :returns: The request dictionary.
         """
-        url = 'lists/{}/requests/{}'.format(self.fqdn_listname, token)
+        url = 'lists/{}/requests/{}'.format(
+            self.fqdn_listname, quote_path_segment(token))
         response, json = self._connection.call(url)
         return json
 
@@ -317,7 +319,9 @@ class MailingList(RESTObject):
         :param str role: The role for the new member.
         :param str address: A valid email address for the new Member.
         """
-        url = f'lists/{self.fqdn_listname}/{role}/{quote(address, "@")}'
+        url = 'lists/{}/{}/{}'.format(
+            self.fqdn_listname, quote_path_segment(role),
+            quote_path_segment(address))
         self._connection.call(url, method='DELETE')
 
     def moderate_message(self, request_id, action, comment=None):
@@ -335,7 +339,7 @@ class MailingList(RESTObject):
             data['comment'] = comment
 
         path = 'lists/{0}/held/{1}'.format(
-            self.fqdn_listname, str(request_id))
+            self.fqdn_listname, quote_path_segment(request_id))
         response, content = self._connection.call(
             path, data, 'POST')
         return response
@@ -378,7 +382,8 @@ class MailingList(RESTObject):
         :param reason: The reason associated with rejections.
         :type reason: str
         """
-        path = 'lists/{0}/requests/{1}'.format(self.list_id, request_id)
+        path = 'lists/{0}/requests/{1}'.format(
+            self.list_id, quote_path_segment(request_id))
         data = {'action': action}
         if reason:
             data['reason'] = reason
@@ -420,7 +425,9 @@ class MailingList(RESTObject):
         # the member. Incase there is no matching subscription, an
         # HTTPError is returned instead.
         try:
-            path = f'lists/{self.list_id}/{role}/{quote(email, "@")}'
+            path = 'lists/{}/{}/{}'.format(
+                self.list_id, quote_path_segment(role),
+                quote_path_segment(email))
             response, content = self._connection.call(path)
             return Member(self._connection, content['self_link'], content)
         except HTTPError:
@@ -520,7 +527,8 @@ class MailingList(RESTObject):
         if pre_approved is not None:
             data['pre_approved'] = pre_approved
         try:
-            path = 'lists/{0}/member/{1}'.format(self.list_id, email)
+            path = 'lists/{0}/member/{1}'.format(
+                self.list_id, quote_path_segment(email))
             response, json = self._connection.call(path, data, method='DELETE')
             if response.status_code == 202:
                 return json
